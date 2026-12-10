@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
-const apiKey = import.meta.env.VITE_WEATHER_KEY
+const apiKey = import.meta.env.VITE_SOME_KEY
 
 const Weather = ({ city }) => {
   const [weather, setWeather] = useState(null)
@@ -24,7 +24,7 @@ const Weather = ({ city }) => {
   }, [city])
 
   if (!apiKey) {
-    return <p>Weather: set VITE_WEATHER_KEY in a .env file to show it</p>
+    return <p>Weather: set VITE_SOME_KEY in a .env file to show it</p>
   }
 
   if (error) {

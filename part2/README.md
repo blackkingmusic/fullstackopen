@@ -28,4 +28,4 @@ npx json-server -p 3001 db.json
 ### countries
 
 El clima del ejercicio 2.20* necesita una clave gratuita de OpenWeatherMap.
-Copiar `.env.example` a `.env` y completar `VITE_WEATHER_KEY`.
+Copiar `.env.example` a `.env` y completar `VITE_SOME_KEY`.

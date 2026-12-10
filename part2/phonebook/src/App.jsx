@@ -24,12 +24,39 @@ const App = () => {
   const addPerson = (event) => {
     event.preventDefault()
 
-    if (
-      persons.some(
-        (person) => person.name.toLowerCase() === newName.trim().toLowerCase()
+    const existing = persons.find(
+      (person) => person.name.toLowerCase() === newName.trim().toLowerCase()
+    )
+
+    if (existing) {
+      const replace = window.confirm(
+        `${existing.name} is already added to phonebook, replace the old number with a new one?`
       )
-    ) {
-      alert(`${newName} is already added to phonebook`)
+
+      if (replace) {
+        const changedPerson = { ...existing, number: newNumber.trim() }
+
+        personsService
+          .update(existing.id, changedPerson)
+          .then((returnedPerson) => {
+            setPersons(
+              persons.map((person) =>
+                person.id === existing.id ? returnedPerson : person
+              )
+            )
+            setNewName('')
+            setNewNumber('')
+            notify(`Changed ${returnedPerson.name}'s number`)
+          })
+          .catch(() => {
+            setPersons(persons.filter((person) => person.id !== existing.id))
+            notify(
+              `Information of ${existing.name} has already been removed from server`,
+              'error'
+            )
+          })
+      }
+
       return
     }
 
